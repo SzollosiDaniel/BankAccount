@@ -128,7 +128,8 @@ namespace BankAccountAppTests
             var history = new TransactionHistory();
             history.AddTransaction("Deposit", 100);
             history.Clear();
-            Assert.AreEqual(0, history.GetTransactionCount());
+            Assert.AreEqual(null, history.GetTransactionCount());
+            history.Clear();
         }
         // TODO: Clear után GetLastTransaction() -> null
         // TODO: üres history-n Clear() nem dob kivételt

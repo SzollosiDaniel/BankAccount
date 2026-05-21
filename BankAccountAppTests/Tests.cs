@@ -27,6 +27,11 @@ namespace BankAccountAppTests
             bool result = account.Deposit(50);
             Assert.IsTrue(result);
             Assert.AreEqual(150, account.GetBalance());
+            Assert.IsFalse(account.Deposit(0));
+            Assert.IsFalse(account.Deposit(-5));
+            account.Deposit(50);
+            account.Deposit(50);
+            Assert.AreEqual(250, account.GetBalance());
         }
         // TODO: amount = 0 -> false
         // TODO: negatív amount -> false

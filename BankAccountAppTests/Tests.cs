@@ -64,6 +64,11 @@ namespace BankAccountAppTests
             Assert.IsTrue(result);
             Assert.AreEqual(100, sender.GetBalance());
             Assert.AreEqual(150, receiver.GetBalance());
+            result = sender.Transfer(receiver, 1000);
+            Assert.IsFalse(result);
+            Assert.AreEqual(100, sender.GetBalance());
+            Assert.AreEqual(150, receiver.GetBalance());
+            Assert.IsFalse(sender.Transfer(null, 1));
         }
         // TODO: amount > sender balance -> false, mindkét egyenleg változatlan
         // TODO: target = null -> false

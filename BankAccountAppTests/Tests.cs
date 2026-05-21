@@ -115,6 +115,10 @@ namespace BankAccountAppTests
             history.AddTransaction("Deposit", 50);
             history.AddTransaction("Withdrawal", 30);
             Assert.AreEqual(150, history.GetTotalDeposited());
+            history = new TransactionHistory();
+            history.AddTransaction("Withdrawal", 5);
+            history.AddTransaction("Withdrawal", 10);
+            Assert.AreEqual(0, history.GetTotalDeposited());
         }
         // TODO: nincs deposit -> 0
 

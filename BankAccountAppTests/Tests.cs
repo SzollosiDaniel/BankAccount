@@ -44,6 +44,12 @@ namespace BankAccountAppTests
             bool result = account.Withdraw(40);
             Assert.IsTrue(result);
             Assert.AreEqual(60, account.GetBalance());
+            Assert.IsFalse(account.Withdraw(0));
+            result = account.Withdraw(80);
+            Assert.IsFalse(result);
+            Assert.AreEqual(60, account.GetBalance());
+            Assert.IsTrue(account.Withdraw(60));
+            Assert.AreEqual(0, account.GetBalance());
         }
         // TODO: amount = 0 -> false
         // TODO: amount > balance -> false, egyenleg változatlan

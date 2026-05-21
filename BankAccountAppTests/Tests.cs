@@ -99,6 +99,10 @@ namespace BankAccountAppTests
             var history = new TransactionHistory();
             history.AddTransaction("Deposit", 100);
             Assert.AreEqual("Deposit: 100.00", history.GetLastTransaction());
+            history.AddTransaction("Deposit", 6767);
+            Assert.AreEqual("Deposit: 6767.00", history.GetLastTransaction());
+            history = new TransactionHistory();
+            Assert.AreEqual(null, history.GetLastTransaction());
         }
         // TODO: üres history -> null
         // TODO: több tranzakció után csak az utolsót adja vissza

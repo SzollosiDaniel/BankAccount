@@ -83,6 +83,12 @@ namespace BankAccountAppTests
             var history = new TransactionHistory();
             history.AddTransaction("Deposit", 100);
             Assert.AreEqual(1, history.GetTransactionCount());
+            history.AddTransaction("", 100);
+            Assert.AreEqual(1, history.GetTransactionCount());
+            history.AddTransaction(null, 100);
+            Assert.AreEqual(1, history.GetTransactionCount());
+            history.AddTransaction("Deposit", -5);
+            Assert.AreEqual(1, history.GetTransactionCount());
         }
         // TODO: null/üres type -> kivétel
         // TODO: amount <= 0 -> kivétel

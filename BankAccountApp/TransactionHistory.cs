@@ -12,33 +12,35 @@ namespace BankAccountApp
         // type nem lehet null/üres, amount > 0
         public void AddTransaction(string type, double amount)
         {
-            throw new NotImplementedException();
+            if (String.IsNullOrEmpty(type) || amount < 0) throw new ArgumentException();
+            _transactions.Add((type, amount));
         }
 
         public int GetTransactionCount()
         {
-            throw new NotImplementedException();
+            return _transactions.Count;
         }
 
         // Formátum: "Deposit: 100.00" — null ha nincs tranzakció
         public string? GetLastTransaction()
         {
-            throw new NotImplementedException();
+            if (_transactions.Count == 0) return null;
+            return $"{_transactions.Last().Type}: {_transactions.Last().Amount}";
         }
 
         public double GetTotalDeposited()
         {
-            throw new NotImplementedException();
+            return _transactions.Count;
         }
 
         public double GetTotalWithdrawn()
         {
-            throw new NotImplementedException();
+            return _transactions.Where(item => item.Type == "Withdrawal").ToList().Count;
         }
 
         public void Clear()
         {
-            throw new NotImplementedException();
+            _transactions.Clear();
         }
     }
 }

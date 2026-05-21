@@ -49,7 +49,7 @@ namespace BankAccountApp
 
         public TransactionHistory GetHistory()
         {
-            throw new NotImplementedException();
+            return _history;
         }
     }
 }

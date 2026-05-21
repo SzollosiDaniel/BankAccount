@@ -1,3 +1,5 @@
+using System.Runtime.InteropServices.Marshalling;
+
 namespace BankAccountApp
 {
     public class BankAccount
@@ -9,35 +11,40 @@ namespace BankAccountApp
         // owner nem lehet null/üres, initialBalance nem lehet negatív
         public BankAccount(string owner, double initialBalance = 0)
         {
-            throw new NotImplementedException();
+            if (String.IsNullOrEmpty(owner) || initialBalance < 0) throw new ArgumentException();
+            _owner = owner;
+            _balance = initialBalance;
         }
 
         public string GetOwner()
         {
-            throw new NotImplementedException();
+            return _owner;
         }
 
         public double GetBalance()
         {
-            throw new NotImplementedException();
+            return _balance;
         }
 
         // Visszatér false ha amount <= 0
         public bool Deposit(double amount)
         {
-            throw new NotImplementedException();
+            if (amount <= 0) return false;
+            return true;
         }
 
         // Visszatér false ha amount <= 0 vagy nincs elég fedezet
         public bool Withdraw(double amount)
         {
-            throw new NotImplementedException();
+            if (amount <= 0 || amount > _balance) return false;
+            return true;
         }
 
         // Visszatér false ha target null, amount érvénytelen, vagy nincs fedezet
         public bool Transfer(BankAccount target, double amount)
         {
-            throw new NotImplementedException();
+            if (_balance < amount || target == null || amount <= 0) return false;
+            return true;
         }
 
         public TransactionHistory GetHistory()

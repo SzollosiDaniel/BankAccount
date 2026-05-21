@@ -83,12 +83,9 @@ namespace BankAccountAppTests
             var history = new TransactionHistory();
             history.AddTransaction("Deposit", 100);
             Assert.AreEqual(1, history.GetTransactionCount());
-            history.AddTransaction("", 100);
-            Assert.AreEqual(1, history.GetTransactionCount());
-            history.AddTransaction(null, 100);
-            Assert.AreEqual(1, history.GetTransactionCount());
-            history.AddTransaction("Deposit", -5);
-            Assert.AreEqual(1, history.GetTransactionCount());
+            Assert.ThrowsException<ArgumentException>(() => history.AddTransaction("", 100));
+            Assert.ThrowsException<ArgumentException>(() => history.AddTransaction(null, 100));
+            Assert.ThrowsException<ArgumentException>(() => history.AddTransaction("Deposit", -5));
         }
         // TODO: null/üres type -> kivétel
         // TODO: amount <= 0 -> kivétel
@@ -128,7 +125,7 @@ namespace BankAccountAppTests
             var history = new TransactionHistory();
             history.AddTransaction("Deposit", 100);
             history.Clear();
-            Assert.AreEqual(null, history.GetTransactionCount());
+            Assert.AreEqual(null, history.GetLastTransaction());
             history.Clear();
         }
         // TODO: Clear után GetLastTransaction() -> null

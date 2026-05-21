@@ -30,6 +30,7 @@ namespace BankAccountApp
         public bool Deposit(double amount)
         {
             if (amount <= 0) return false;
+            _balance += amount;
             return true;
         }
 
@@ -37,6 +38,7 @@ namespace BankAccountApp
         public bool Withdraw(double amount)
         {
             if (amount <= 0 || amount > _balance) return false;
+            _balance -= amount;
             return true;
         }
 
@@ -44,6 +46,8 @@ namespace BankAccountApp
         public bool Transfer(BankAccount target, double amount)
         {
             if (_balance < amount || target == null || amount <= 0) return false;
+            _balance -= amount;
+            target._balance += amount;
             return true;
         }
 

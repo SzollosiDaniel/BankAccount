@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace BankAccountApp
 {
     public class TransactionHistory
@@ -12,8 +14,8 @@ namespace BankAccountApp
         // type nem lehet null/üres, amount > 0
         public void AddTransaction(string type, double amount)
         {
-            if (String.IsNullOrEmpty(type) || amount < 0) throw new ArgumentException();
-            _transactions.Add((type, amount));
+                if (String.IsNullOrEmpty(type) || amount < 0) throw new ArgumentException();
+                _transactions.Add((type, amount));
         }
 
         public int GetTransactionCount()
@@ -25,17 +27,18 @@ namespace BankAccountApp
         public string? GetLastTransaction()
         {
             if (_transactions.Count == 0) return null;
-            return $"{_transactions.Last().Type}: {_transactions.Last().Amount}";
+            string amount = $"{_transactions.Last().Amount:F2}";
+            return $"{_transactions.Last().Type}: {amount.Replace(',', '.')}";
         }
 
         public double GetTotalDeposited()
         {
-            return _transactions.Count;
+            return _transactions.Where(item => item.Type == "Deposit").ToList().Sum(x => x.Amount);
         }
 
         public double GetTotalWithdrawn()
         {
-            return _transactions.Where(item => item.Type == "Withdrawal").ToList().Count;
+            return _transactions.Where(item => item.Type == "Withdrawal").ToList().Sum(x => x.Amount);
         }
 
         public void Clear()
